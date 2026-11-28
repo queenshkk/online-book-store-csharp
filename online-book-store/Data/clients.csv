@@ -1,0 +1,6 @@
+id,nom,prénom,email,adresse,code_postal,ville,pays,telephone
+1,Leroy,Sophie,sophie.leroy@example.com,12 rue des Tilleuls,1000,Bruxelles,Belgique,+32 2 555 01 01
+2,Lambert,Thomas,thomas.lambert@example.com,45 avenue du Parc,4000,Liège,Belgique,+32 4 555 02 02
+3,Dupont,Julie,julie.dupont@example.com,8 rue des Fleurs,5000,Namur,Belgique,
+4,Michel,Antoine,antoine.michel@example.com,21 place du Marché,7000,Mons,Belgique,+32 65 555 03 03
+5,Renard,Camille,camille.renard@example.com,6 rue du Moulin,6000,Charleroi,Belgique,

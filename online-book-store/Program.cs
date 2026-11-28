@@ -3,31 +3,46 @@ using Microsoft.EntityFrameworkCore;
 using OnlineBookStore.Infrastructure;
 using OnlineBookStore.Infrastructure.Repositories;
 using Scalar.AspNetCore;
-using OnlineBookStore.Domain.Repositories;
+using OnlineBookStore.Application.Mappers;
+using OnlineBookStore.Application.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-builder.Services.AddSerilog((services, lc) =>
-    lc.ReadFrom.Configuration(builder.Configuration));
+builder.Services.AddSerilog((services, lc) => lc.ReadFrom.Configuration(builder.Configuration));
 
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
-//Ajouter les Mappers au DI
-builder.Services.AddSingleton<NeedfulThings.Application.Mappers.WeatherMapper>();
-//Ajouter les service au DI
-builder.Services.AddScoped<NeedfulThings.Application.Services.WeatherService>();
-//Ajouter les repositories au DI
 var connectionString = builder.Configuration.GetConnectionString("BazaarConnection");
-builder.Services.AddDbContext<TodoContext>(options =>
-    options.UseSqlServer(connectionString));
-builder.Services.AddScoped<IWeatherForecastRepository, WeatherForecastRepository>();
+
+builder.Services.AddDbContext<TodoContext>(options => options.UseSqlServer(connectionString));
+
+builder.Services.AddSingleton<AuthorMapper>();
+builder.Services.AddScoped<AuthorService>();
+builder.Services.AddScoped<AuthorRepository>();
+
+builder.Services.AddSingleton<SubjectMapper>();
+builder.Services.AddScoped<SubjectRepository>();
+builder.Services.AddScoped<SubjectService>();
+
+builder.Services.AddSingleton<BookMapper>();
+builder.Services.AddScoped<BookRepository>();
+builder.Services.AddScoped<BookService>();
+
+builder.Services.AddSingleton<ClientMapper>();
+builder.Services.AddScoped<ClientRepository>();
+builder.Services.AddScoped<ClientService>();
+
+builder.Services.AddSingleton<SellerMapper>();
+builder.Services.AddScoped<SellerRepository>();
+builder.Services.AddScoped<SellerService>();
+
+builder.Services.AddSingleton<CaddyMapper>();
+builder.Services.AddScoped<CaddyRepository>();
+builder.Services.AddScoped<CaddyService>();
 
 var app = builder.Build();
 
-// Seed data
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<TodoContext>();

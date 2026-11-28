@@ -1,5 +1,4 @@
 using Microsoft.EntityFrameworkCore;
-using OnlineBookConfiguration.Infrastructure.Configurations;
 using OnlineBookStore.Domain.Entities;
 using OnlineBookStore.Infrastructure.Configurations;
 

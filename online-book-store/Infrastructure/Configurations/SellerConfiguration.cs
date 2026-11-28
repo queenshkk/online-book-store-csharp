@@ -5,9 +5,11 @@ using OnlineBookStore.Domain.Entities;
 namespace OnlineBookStore.Infrastructure.Configurations
 {
     /*id : int, clé primaire.
-    name : string, obligatoire, maximum 100 caractères.
-    TVA : string, obligatoire et unique, maximum 30 caractères ; représente le numéro de TVA du
-    vendeur.
+      name : string, obligatoire, maximum 100 caractères.
+      TVA : string, obligatoire et unique, maximum 30 caractères ; représente le numéro de TVA du
+      vendeur.
+
+      Relations : un vendeur peut proposer 0 à N livres par l’intermédiaire de seller_items.
     */
     public class SellerConfiguration:IEntityTypeConfiguration<Seller>
     {

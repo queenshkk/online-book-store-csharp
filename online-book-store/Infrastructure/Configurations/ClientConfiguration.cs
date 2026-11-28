@@ -13,6 +13,8 @@ namespace OnlineBookStore.Infrastructure.Configurations
      ville : string, obligatoire, maximum 100 caractères.
      pays : string, obligatoire, maximum 100 caractères.
      telephone : string, facultatif, maximum 30 caractères.
+
+     Relation : un client peut posséder 0 à N paniers.
      */
     public class ClientConfiguration:IEntityTypeConfiguration<Client>
     {
@@ -41,8 +43,14 @@ namespace OnlineBookStore.Infrastructure.Configurations
             builder.Property(c => c.Country)
                 .IsRequired()
                 .HasMaxLength(100);
-            builder.Property(c => c.Telephone)
-                .HasMaxLength(30);
+            builder.Property(c => c.PhoneNumber)
+                .HasMaxLength(30)
+                .IsRequired(false);
+            builder.HasMany(c => c.Caddies)
+                .WithOne(ca => ca.Client)
+                .HasForeignKey(ca => ca.ClientId)
+                .OnDelete(DeleteBehavior.Restrict);
+
         }
     }
 }

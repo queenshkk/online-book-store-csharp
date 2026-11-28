@@ -1,6 +1,4 @@
-﻿using Microsoft.SqlServer.Server;
-
-namespace OnlineBookStore.Domain.Entities
+﻿namespace OnlineBookStore.Domain.Entities
 {
     /*id : int, clé primaire et numéro de client.
     nom : string, obligatoire, maximum 50 caractères.
@@ -15,14 +13,14 @@ namespace OnlineBookStore.Domain.Entities
     public class Client
     {
         public int Id { get; set; }
-        public string Nom { get; set; } = null!;
-        public string Prenom { get; set; } = null!;
-        public string Email { get; set; } = null!;
-        public string Adresse { get; set; } = null!;
-        public string CodePostal { get; set; } = null!;
-        public string Ville { get; set; } = null!;
-        public string Pays { get; set; } = null!;
-        public string? Telephones { get; set; } = null!;
+        public string LastName { get; set; } = string.Empty;
+        public string FirstName { get; set; } = string.Empty;
+        public string Email { get; set; } = string.Empty;
+        public string Address { get; set; } = string.Empty;
+        public string PostalCode { get; set; } = string.Empty;
+        public string City { get; set; } = string.Empty;
+        public string Country { get; set; } = string.Empty;
+        public string? PhoneNumber { get; set; }
 
         public List<Caddy> Caddies { get; set; } = new List<Caddy>();
     }

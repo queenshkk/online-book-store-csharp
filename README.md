@@ -1,85 +1,40 @@
-# NeedfulThings
-<img src="https://club-stephenking.fr/wp-content/uploads/images/RESUMES/needfulthings/33%201%20AM%20Bazaar%2042.jpg" width="15%">
-Ce dépôt contient l'application `NeedfulThings` (.NET 10).
+# OnlineBookStore
+## Présentation
+OnlineBookStore est une API REST développée en C# permettant la gestion d'une librairie en ligne.
 
-## Objectif
+## Fonctionnalités
+- Gestion des livres et des auteurs.
+- Consultation des catégories et des clients.
+- Recherche de livres avec différents filtres.
+- Gestion des paniers et de leurs articles.
+- Gestion des associations entre vendeurs et livres.
+- Gestion des stocks et validation des données.
 
-Ce fichier décrit l'organisation des répertoires et des fichiers principaux du projet.
+## Technologies utilisées
+- C#
+- ASP.NET Core Web API
+- Entity Framework Core
+- SQL Server
+- Mapperly
+- Scalar
+- Postman
 
-## Architecture (réelle)
+## Architecture
+Le projet repose sur une architecture organisée en quatre couches :
+- **Domain** : entités.
+- **Application** : DTO, mappers et services.
+- **Infrastructure** : repositories, configurations et accès aux données.
+- **Presentation** : contrôleurs REST.
 
-Le projet suit une séparation en couches  minimale : `Presentation`, `Application`, `Infrastructure` et `Domain`.
+## Installation
+1. Cloner le dépôt.
+2. Ouvrir la solution `OnlineBookStore.sln`.
+3. Restaurer les packages NuGet.
+4. Configurer la chaîne de connexion dans `appsettings.json`.
+5. Exécuter `dotnet ef database update` depuis le dossier du projet.
+6. Lancer l'application.
 
-```
-┌──────────────────────────────┐
-│          Presentation        │  → ASP.NET Core Controllers, Blazor, etc.
-└──────────────▲───────────────┘
-               │ (calls)
-┌──────────────┴───────────────┐
-│         Application          │  → Services métiers, Handlers CQRS, DTO, interfaces
-└──────────────▲───────────────┘
-               │ (depends on abstractions only)
-┌──────────────┴───────────────┐
-│           Domain             │  → Entités, ValueObjects, règles métier pures
-└──────────────▲───────────────┘
-               │ (implemented by)
-┌──────────────┴───────────────┐
-│        Infrastructure        │  → EF Core, Repositories, Files, Email, APIs externes
-└──────────────────────────────┘
-```
+Les données initiales sont chargées automatiquement à partir des fichiers CSV.
 
-
-- `Presentation/`
-  - Contient l'interface d'exposition de l'application (API controllers, endpoints).
-  - Exemple : `Presentation/Controllers/WeatherForecastController.cs`.
-  - Rôle : recevoir les requêtes HTTP, valider les entrées, appeler les services de la couche `Application` et retourner les réponses.
-
-- `Application/`
-  - `Application/DTOs/` : objets de transfert (DTO) utilisés entre la présentation et les services.
-  - `Application/Mappers/` : définitions d'interfaces ou classes de mapping (ex. Mapperly) pour convertir entre entités du `Domain` et DTOs.
-  - `Application/Services/` : services d'application (use cases, orchestrations) qui contiennent la logique métier orientée cas d'utilisation et appellent le `Domain` pour les opérations métier.
-  - Rôle : centraliser la logique d'application (cas d'utilisation), garder la `Presentation` légère et découpler l'implémentation du `Domain`.
-
-- `Domain/`
-  - `Domain/Entities/` : entités et objets de valeur représentant le modèle de domaine (ex. `WeatherForecast` si pertinent).
-  - Rôle : contenir les entités et logique du domaine pur.
-
-- `Infrastructure/`
-  - `Infrastructure/Migrations/` : migrations de base de données liées au modèle de domaine (si vous utilisez EF Core ici).
-  - `Infrastructure/Configurations/` : configurations du modèle (ex. `IEntityTypeConfiguration<T>` pour EF Core) et règles de mapping/domaine.
-  - Rôle : contenir les règles métier, invariants...
-
-
-## Où ajouter le code
-
-- En cas d'ajout d'un nouveau cas d'utilisation :
-  1. Créer les DTOs dans `Application/DTOs/`.
-  2. Ajouter le service d'application correspondant dans `Application/Services/`.
-  3. Ajouter l'entité (ou la mettre à jour) dans `Domain/Entities/`.
-  4. Ajouter les mappings dans `Application/Mappers/`.
-  5. Exposer l'endpoint dans `Presentation/Controllers/`.
-
----
-
-## Packages NuGet nécessaires
-
-Pour exploiter pleinement cette architecture, voici les principaux packages NuGet à installer?:
-
-- `Microsoft.AspNetCore.OpenApi` : support OpenAPI/Swagger pour la documentation d'API
-- `Microsoft.EntityFrameworkCore` : ORM Entity Framework Core (accès aux données)
-- `Microsoft.EntityFrameworkCore.SqlServer` : provider SQL Server pour EF Core
-- `Microsoft.EntityFrameworkCore.Design` : outils de design (migrations, scaffolding)
-- `Microsoft.EntityFrameworkCore.Tools` : outils CLI/support de migration
-- `Riok.Mapperly` : générateur de mappers (pour la couche Application)
-
-
----
-
-## N'oubliez pas de :
-
-- Ajouter votre connection string dans le fichier Appsettings
-- Pour la commande Add-Migration ajouter le paramètre : -OutputDir Infrastructure/Migrations
-- Configurer le pipeline HTTP avec votre contexte, Mapper, Repositories et Services
-- Supprimer les fichiers inutiles (WeatherForecast par exemple)
-- Adapter le README à votre projet)
-- Ajouter un fichier .gitignore si nécessaire
+## Tests
+Les endpoints peuvent être testés avec Postman ou Scalar.

@@ -130,5 +130,40 @@ namespace OnlineBookStore.Application.Services
 
             return true;
         }
+
+        public SellerDTO CreateSeller(SellerCreateDTO dto)
+        {
+            var seller = mapper.ToCreateEntity(dto);
+
+            seller.Name = seller.Name.Trim();
+            seller.TVA = seller.TVA.Trim();
+
+            var createdSeller = repository.CreateSeller(seller);
+            var createdSellerDto = mapper.ToDTO(createdSeller);
+
+            return createdSellerDto;
+        }
+
+        public bool TvaExists(string tva)
+        {
+            return repository.TvaExists(tva.Trim());
+        }
+
+        public bool IsValidSeller(SellerCreateDTO dto)
+        {
+            if (string.IsNullOrWhiteSpace(dto.Name) ||
+                string.IsNullOrWhiteSpace(dto.TVA))
+            {
+                return false;
+            }
+
+            if (dto.Name.Trim().Length > 100 ||
+                dto.TVA.Trim().Length > 30)
+            {
+                return false;
+            }
+
+            return true;
+        }
     }
 }

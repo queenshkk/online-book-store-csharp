@@ -30,5 +30,7 @@ namespace OnlineBookStore.Application.Mappers
 
             return dto;
         }
+
+        public partial Seller ToCreateEntity(SellerCreateDTO dto);
     }
 }

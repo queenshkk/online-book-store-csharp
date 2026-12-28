@@ -8,5 +8,6 @@ namespace OnlineBookStore.Application.Mappers
     public partial class ClientMapper
     {
         public partial ClientDTO ToDTO(Client entity);
+        public partial Client ToCreateEntity(ClientCreateDTO dto);
     }
 }

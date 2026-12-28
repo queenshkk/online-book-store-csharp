@@ -155,8 +155,12 @@ namespace OnlineBookStore.Application.Services
                 items.Add(item);
             }
 
-            var amount = caddy.CaddyItems.Sum(i => i.Book.Price * i.Quantity)
-                + items.Sum(i => i.Book.Price * i.Quantity);
+            var currentAmount = caddy.CaddyItems.Sum(i => i.Book.Price * i.Quantity);
+
+            var newItemsAmount = items.Sum(i => i.Book.Price * i.Quantity);
+
+            var amount = currentAmount + newItemsAmount;
+
 
             if (amount > 99999999.99m)
             {
@@ -245,6 +249,25 @@ namespace OnlineBookStore.Application.Services
 
             repository.DeleteItem(item);
             repository.SaveChanges();
+
+            return "Deleted";
+        }
+
+        public string DeleteCaddy(int id)
+        {
+            var caddy = repository.GetCaddyById(id);
+
+            if (caddy == null)
+            {
+                return "NotFound";
+            }
+
+            if (caddy.Payed)
+            {
+                return "Conflict";
+            }
+
+            repository.DeleteCaddy(caddy);
 
             return "Deleted";
         }

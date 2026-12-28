@@ -96,5 +96,24 @@ namespace OnlineBookStore.Presentation.Controllers
 
             return NoContent();
         }
+
+        [HttpPost]
+        public ActionResult<SellerDTO> CreateSeller([FromBody] SellerCreateDTO dto)
+        {
+            if (!sellerService.IsValidSeller(dto))
+            {
+                return BadRequest();
+            }
+
+            if (sellerService.TvaExists(dto.TVA))
+            {
+                return Conflict();
+            }
+
+            var createdSeller = sellerService.CreateSeller(dto);
+
+            return CreatedAtAction(nameof(GetSellerById),
+                new { id = createdSeller.Id }, createdSeller);
+        }
     }
 }

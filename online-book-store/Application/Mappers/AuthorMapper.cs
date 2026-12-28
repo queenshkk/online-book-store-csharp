@@ -9,6 +9,5 @@ namespace OnlineBookStore.Application.Mappers
     {
         public partial AuthorDTO ToDTO(Author entity);
         public partial Author ToCreateEntity(AuthorCreateDTO dto);
-
     }
 }

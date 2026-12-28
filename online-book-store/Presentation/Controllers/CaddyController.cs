@@ -137,5 +137,37 @@ namespace OnlineBookStore.Presentation.Controllers
 
             return NoContent();
         }
+
+        [HttpPost]
+        public ActionResult<CaddyDTO> CreateCaddy([FromBody] CaddyCreateDTO dto)
+        {
+            var caddy = caddyService.CreateCaddy(dto.ClientId);
+
+            if (caddy == null)
+            {
+                return NotFound();
+            }
+
+            return CreatedAtAction(nameof(GetCaddyById),
+                new { id = caddy.Id }, caddy);
+        }
+
+        [HttpDelete("{id}")]
+        public ActionResult DeleteCaddy(int id)
+        {
+            var result = caddyService.DeleteCaddy(id);
+
+            if (result == "NotFound")
+            {
+                return NotFound();
+            }
+
+            if (result == "Conflict")
+            {
+                return Conflict();
+            }
+
+            return NoContent();
+        }
     }
 }

@@ -79,5 +79,11 @@ namespace OnlineBookStore.Infrastructure.Repositories
         {
             context.SaveChanges();
         }
+
+        public void DeleteCaddy(Caddy caddy)
+        {
+            context.Caddies.Remove(caddy);
+            context.SaveChanges();
+        }
     }
 }

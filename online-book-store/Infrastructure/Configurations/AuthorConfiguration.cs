@@ -4,14 +4,6 @@ using OnlineBookStore.Domain.Entities;
 
 namespace OnlineBookStore.Infrastructure.Configurations
 {
-    /*Auteur — authors
-      id : int, clé primaire.
-      last_name : string, obligatoire, maximum 50 caractères.
-      first_name : string, obligatoire, maximum 50 caractères.
-      birth_date : DateOnly ou DateTime, obligatoire, antérieure à la date du jour.
-      
-      Relation : un auteur peut être associé à 0 à N livres.
-    */
     public class AuthorConfiguration : IEntityTypeConfiguration<Author>
     {
         public void Configure(EntityTypeBuilder<Author> builder)
@@ -30,7 +22,6 @@ namespace OnlineBookStore.Infrastructure.Configurations
                 .OnDelete(DeleteBehavior.Restrict);
 
             builder.ToTable(t => t.HasCheckConstraint("CK_Author_BirthDate", "[BirthDate] < GETDATE()"));
-
         }
     }
 }

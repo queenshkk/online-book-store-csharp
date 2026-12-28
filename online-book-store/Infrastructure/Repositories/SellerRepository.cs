@@ -39,5 +39,19 @@ namespace OnlineBookStore.Infrastructure.Repositories
             context.SellerItems.Remove(item);
             context.SaveChanges();
         }
+
+        public Seller CreateSeller(Seller seller)
+        {
+            var createdSeller = context.Sellers.Add(seller);
+
+            context.SaveChanges();
+
+            return createdSeller.Entity;
+        }
+
+        public bool TvaExists(string tva)
+        {
+            return context.Sellers.Any(s => s.TVA == tva);
+        }
     }
 }

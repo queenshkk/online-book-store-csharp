@@ -8,6 +8,5 @@ namespace OnlineBookStore.Application.Mappers
     public partial class SubjectMapper
     {
         public partial SubjectDTO ToDTO(Subject entity);
-
     }
 }

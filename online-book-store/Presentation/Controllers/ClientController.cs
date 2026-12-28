@@ -72,5 +72,64 @@ namespace OnlineBookStore.Presentation.Controllers
 
             return Ok(books);
         }
+
+        [HttpPost]
+        public ActionResult<ClientDTO> CreateClient([FromBody] ClientCreateDTO dto)
+        {
+            if (!clientService.IsValidClient(dto))
+            {
+                return BadRequest();
+            }
+
+            if (clientService.EmailExists(dto.Email))
+            {
+                return Conflict();
+            }
+
+            var createdClient = clientService.CreateClient(dto);
+
+            return CreatedAtAction(nameof(GetClientById), new { id = createdClient.Id }, createdClient);
+        }
+
+        [HttpPut("{id}")]
+        public ActionResult UpdateClient(int id, [FromBody] ClientCreateDTO dto)
+        {
+            if (clientService.GetClientById(id) == null)
+            {
+                return NotFound();
+            }
+
+            if (!clientService.IsValidClient(dto))
+            {
+                return BadRequest();
+            }
+
+            if (clientService.EmailExists(dto.Email, id))
+            {
+                return Conflict();
+            }
+
+            clientService.UpdateClient(id, dto);
+
+            return NoContent();
+        }
+
+        [HttpDelete("{id}")]
+        public ActionResult DeleteClient(int id)
+        {
+            if (clientService.GetClientById(id) == null)
+            {
+                return NotFound();
+            }
+
+            if (clientService.HasCaddies(id))
+            {
+                return Conflict();
+            }
+
+            clientService.DeleteClient(id);
+
+            return NoContent();
+        }
     }
 }

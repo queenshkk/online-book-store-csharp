@@ -19,4 +19,8 @@
     public record SellerItemUpdateDTO(int QuantityStock)
     {
     }
+
+    public record SellerCreateDTO(string Name, string TVA)
+    {
+    }
 }

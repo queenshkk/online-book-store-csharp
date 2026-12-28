@@ -19,4 +19,8 @@
     public record CaddyItemUpdateDTO(int Quantity)
     {
     }
+
+    public record CaddyCreateDTO(int ClientId)
+    {
+    }
 }

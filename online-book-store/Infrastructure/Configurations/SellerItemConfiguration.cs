@@ -4,14 +4,6 @@ using OnlineBookStore.Domain.Entities;
 
 namespace OnlineBookStore.Infrastructure.Configurations
 {
-    /*sellerId : int, clé étrangère obligatoire vers sellers.id.
-      bookId : int, clé étrangère obligatoire vers books.id.
-      quantity_in_stock et price (voir book).
-
-      La clé primaire est composée de (sellerId, bookId). Un vendeur ne peut donc proposer un même livre
-      qu’une seule fois dans cette table. Le stock est propre au vendeur, le stock de la table livre n’est donc
-      plus nécessaire, il faudra adapter la table et endpoints.
-   */
     public class SellerItemConfiguration:IEntityTypeConfiguration<SellerItem>
     {
         public void Configure(EntityTypeBuilder<SellerItem> builder)
